@@ -1,0 +1,26 @@
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+
+# Node / Frontend
+node_modules/
+dist/
+*.log
+
+# Java / Gradle
+build/
+.gradle/
+out/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

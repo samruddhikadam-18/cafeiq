@@ -1,0 +1,137 @@
+openapi: 3.0.3
+info:
+  title: CafeIQ API
+  version: 1.0.0
+  description: AI-Powered Autonomous Cafe Management Platform REST API
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/auth/login:
+    post:
+      summary: Staff login (JWT)
+      responses:
+        '200': { description: Authenticated staff user with JWT token }
+  /api/visits:
+    get:
+      summary: List active/all visits
+      responses:
+        '200': { description: List of visits }
+    post:
+      summary: Check in a guest family and generate Visit ID
+      responses:
+        '201': { description: Created visit }
+  /api/visits/{visitId}:
+    get:
+      summary: Get visit details
+      responses:
+        '200': { description: Visit details }
+  /api/visits/{visitId}/qr-token:
+    post:
+      summary: Generate short-lived single-use QR onboarding token
+      responses:
+        '201': { description: QR token payload }
+  /api/guest-sessions/redeem:
+    post:
+      summary: Redeem QR token and create guest session
+      responses:
+        '200': { description: Active guest session cookie & metadata }
+  /api/tables:
+    get:
+      summary: List all tables with current status
+      responses:
+        '200': { description: Table list }
+  /api/tables/available:
+    get:
+      summary: List vacant tables
+      responses:
+        '200': { description: Vacant tables }
+  /api/tables/{tableId}/release:
+    post:
+      summary: Release a cleaned table back to AVAILABLE
+      responses:
+        '200': { description: Released table }
+  /api/visits/{visitId}/table:
+    post:
+      summary: Atomically assign a vacant table to a visit
+      responses:
+        '200': { description: Updated visit }
+  /api/menu:
+    get:
+      summary: List menu items with recipe-calculated availability
+      responses:
+        '200': { description: Menu items }
+  /api/menu/items:
+    post:
+      summary: Create menu item (Owner)
+      responses:
+        '201': { description: Created menu item }
+  /api/inventory:
+    get:
+      summary: List ingredient inventory levels
+      responses:
+        '200': { description: Inventory list }
+  /api/inventory/low-stock:
+    get:
+      summary: List ingredients below threshold
+      responses:
+        '200': { description: Low-stock ingredients }
+  /api/orders:
+    post:
+      summary: Place an order with atomic inventory reservation
+      responses:
+        '201': { description: Confirmed order }
+  /api/visits/{visitId}/orders:
+    get:
+      summary: List orders for a visit
+      responses:
+        '200': { description: Visit orders }
+  /api/orders/{orderId}/cancel:
+    post:
+      summary: Cancel a confirmed order and release reserved stock
+      responses:
+        '200': { description: Cancelled order }
+  /api/kitchen/queue:
+    get:
+      summary: List kitchen tickets in queue
+      responses:
+        '200': { description: Kitchen queue }
+  /api/kitchen/tickets/{ticketId}/status:
+    patch:
+      summary: Transition ticket CONFIRMED -> PREPARING -> READY -> SERVED
+      responses:
+        '200': { description: Updated ticket }
+  /api/visits/{visitId}/bill:
+    get:
+      summary: Generate consolidated bill with GST
+      responses:
+        '200': { description: Consolidated bill }
+  /api/payments:
+    post:
+      summary: Initiate online or offline cash payment
+      responses:
+        '201': { description: Payment record }
+  /api/payments/{paymentId}/verify:
+    post:
+      summary: Cashier verifies offline payment or gateway confirms online payment
+      responses:
+        '200': { description: Verified payment }
+  /api/visits/{visitId}/checkout:
+    post:
+      summary: Close visit, invalidate guest session, move table to CLEANING
+      responses:
+        '200': { description: Checkout receipt }
+  /api/feedback:
+    post:
+      summary: Submit customer or staff-assisted rating and feedback
+      responses:
+        '201': { description: Created feedback }
+  /api/analytics/summary:
+    get:
+      summary: Owner sales, popular items, prep times, and sentiment analytics
+      responses:
+        '200': { description: Analytics summary }
+  /api/events/stream:
+    get:
+      summary: Server-Sent Events stream for real-time updates
+      responses:
+        '200': { description: SSE event stream }
